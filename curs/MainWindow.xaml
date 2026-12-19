@@ -69,19 +69,20 @@
                            FontWeight="SemiBold" />
                 <Menu Background="Transparent" BorderThickness="0" VerticalAlignment="Center">
                     <MenuItem Header="Файл">
-                        <MenuItem Header="Создать визитку" />
-                        <MenuItem Header="Открыть..." />
-                        <MenuItem Header="Сохранить" />
+                        <MenuItem Header="Создать визитку" Click="NewCardClick" />
+                        <MenuItem Header="Открыть..." Click="OpenCardClick" />
+                        <MenuItem Header="Сохранить" Click="SaveCardClick" />
+                        <MenuItem Header="Загрузить шаблон" Click="LoadTemplateClick" />
                         <Separator />
                         <MenuItem Header="Экспорт..." Click="ExportCardClick" />
-                        <MenuItem Header="Печать..." />
+                        <MenuItem Header="Печать..." Click="PrintCardClick" />
                     </MenuItem>
                     <MenuItem Header="Правка">
                         <MenuItem Header="Отменить" Click="UndoClick" />
-                        <MenuItem Header="Повторить" />
+                        <MenuItem Header="Повторить" Click="RedoClick" />
                     </MenuItem>
                     <MenuItem Header="Справка">
-                        <MenuItem Header="О программе" />
+                        <MenuItem Header="О программе" Click="AboutClick" />
                     </MenuItem>
                 </Menu>
             </DockPanel>
@@ -91,7 +92,7 @@
         <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#DDE2DC" BorderThickness="0,0,0,1">
             <DockPanel Margin="16,0">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="Предпросмотр" Margin="0,0,8,0" />
+                    <Button Content="Предпросмотр" Click="PrintCardClick" Margin="0,0,8,0" />
                     <Button Content="Сохранить" Click="SaveCardClick" Background="#176B58" Foreground="White" BorderBrush="#176B58" Margin="0" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -112,9 +113,9 @@
                               Unchecked="ShowHeadersCheckBoxChanged" />
                     <Button Content="Новая" Click="NewCardClick" Margin="0,0,6,0" />
                     <Button Content="Открыть" Click="OpenCardClick" Margin="0,0,6,0" />
-                    <Button Content="Текст" Margin="0,0,6,0" />
-                    <Button Content="Изображение" Margin="0,0,6,0" />
-                    <Button Content="Фигура" Margin="0" />
+                    <Button Content="Текст" Click="AddTextClick" Margin="0,0,6,0" />
+                    <Button Content="Изображение" Click="AddImageClick" Margin="0,0,6,0" />
+                    <Button Content="Фигура" Click="AddShapeClick" Margin="0" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -131,16 +132,8 @@
             <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="14">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="ЭЛЕМЕНТЫ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12" />
-                        <Button Content="↖   Выбор" />
-                        <Button Content="T    Текст" />
-                        <Button Content="▧    Изображение" />
-                        <Button Content="□    Фигура" />
-
-                        <Separator Margin="0,12,0,14" Background="{StaticResource LineBrush}" />
-
                         <TextBlock Text="ШАБЛОНЫ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10" />
-                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
+                        <Border Tag="Минимализм" MouseLeftButtonDown="TemplateClick" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <Border Height="62" Background="#EAF1EE" BorderBrush="#DDE2DC" BorderThickness="1">
                                     <Grid Margin="8">
@@ -154,7 +147,7 @@
                                 <TextBlock Text="Минимализм" Foreground="{StaticResource InkBrush}" Margin="0,7,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
+                        <Border Tag="Теплый акцент" MouseLeftButtonDown="TemplateClick" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <Border Height="62" Background="#F2EDE3" BorderBrush="#DDE2DC" BorderThickness="1">
                                     <Grid Margin="8">
@@ -168,7 +161,7 @@
                                 <TextBlock Text="Теплый акцент" Foreground="{StaticResource InkBrush}" Margin="0,7,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
+                        <Border Tag="Контраст" MouseLeftButtonDown="TemplateClick" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <Border Height="62" Background="#263B4A" BorderBrush="#DDE2DC" BorderThickness="1">
                                     <Grid Margin="8">
@@ -181,7 +174,7 @@
                                 <TextBlock Text="Контраст" Foreground="{StaticResource InkBrush}" Margin="0,7,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
+                        <Border Tag="Геометрия" MouseLeftButtonDown="TemplateClick" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <Border Height="62" Background="#F1E7D2" BorderBrush="#DDE2DC" BorderThickness="1">
                                     <Grid Margin="8">
@@ -196,7 +189,7 @@
                                 <TextBlock Text="Геометрия" Foreground="{StaticResource InkBrush}" Margin="0,7,0,0" />
                             </StackPanel>
                         </Border>
-                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8">
+                        <Border Tag="Светлый акцент" MouseLeftButtonDown="TemplateClick" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="8">
                             <StackPanel>
                                 <Border Height="62" Background="#E9F0F4" BorderBrush="#DDE2DC" BorderThickness="1">
                                     <Grid Margin="8">
@@ -211,6 +204,12 @@
                                 <TextBlock Text="Светлый акцент" Foreground="{StaticResource InkBrush}" Margin="0,7,0,0" />
                             </StackPanel>
                         </Border>
+                        <TextBlock Text="СОХРАНЕННЫЕ ШАБЛОНЫ"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   Margin="0,18,0,10" />
+                        <StackPanel x:Name="SavedTemplatesPanel" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -225,46 +224,27 @@
                     <TextBlock Text="Макет визитки" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" />
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding CardSize}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
-                        <TextBlock Text="−" FontSize="18" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                        <TextBlock Text="100%" Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                        <TextBlock Text="+" FontSize="18" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                        <Button Content="−" Click="ZoomOutClick" Width="30" Padding="0" Margin="0,0,8,0" HorizontalContentAlignment="Center" />
+                        <TextBlock x:Name="ZoomTextBlock" Text="100%" Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <Button Content="+" Click="ZoomInClick" Width="30" Padding="0" HorizontalContentAlignment="Center" />
                     </StackPanel>
                 </DockPanel>
 
                 <Border x:Name="CardPreview" Grid.Row="1" Background="#E6EAE5" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                     <Viewbox Stretch="Uniform" Margin="28">
-                        <Border Width="540" Height="300" Background="#FFFFFF" BorderBrush="#D5DCD6" BorderThickness="1">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Background="#176B58" />
-                                <Grid Grid.Column="1" Margin="34,28">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="*" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="АННА СУМЦОВА" FontSize="26" FontWeight="SemiBold" Foreground="#202923" />
-                                        <TextBlock Text="Графический дизайнер" FontSize="15" Foreground="#68766E" Margin="0,6,0,0" />
-                                        <Border Height="1" Background="#DDE2DC" Margin="0,22,0,18" />
-                                        <TextBlock Text="СТУДИЯ ФОРМА" FontSize="11" FontWeight="Bold" Foreground="#176B58" />
-                                    </StackPanel>
-                                    <Grid Grid.Row="1">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel>
-                                            <TextBlock Text="+7 900 000-00-00" FontSize="12" Foreground="#35443C" />
-                                            <TextBlock Text="anna@example.ru" FontSize="12" Foreground="#35443C" Margin="0,5,0,0" />
-                                        </StackPanel>
-                                        <TextBlock Grid.Column="1" Text="www.studio.ru" FontSize="12" Foreground="#35443C" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-                                    </Grid>
-                                </Grid>
-                            </Grid>
-                        </Border>
+                        <Canvas x:Name="CardCanvas"
+                                Width="540"
+                                Height="300"
+                                Background="#FFFFFF"
+                                ClipToBounds="True">
+                            <Canvas.LayoutTransform>
+                                <ScaleTransform x:Name="CardCanvasScale" ScaleX="1" ScaleY="1" />
+                            </Canvas.LayoutTransform>
+                            <Rectangle Width="12" Height="300" Fill="#176B58" Canvas.Left="0" Canvas.Top="0" />
+                            <TextBlock Text="АННА СУМЦОВА" FontSize="26" FontWeight="SemiBold" Foreground="#202923" Canvas.Left="46" Canvas.Top="88" />
+                            <TextBlock Text="Графический дизайнер" FontSize="15" Foreground="#68766E" Canvas.Left="46" Canvas.Top="132" />
+                            <TextBlock Text="СТУДИЯ ФОРМА" FontSize="11" FontWeight="Bold" Foreground="#176B58" Canvas.Left="46" Canvas.Top="172" />
+                        </Canvas>
                     </Viewbox>
                 </Border>
             </Grid>
@@ -279,6 +259,7 @@
                         <TextBlock Text="Название" Foreground="{StaticResource MutedBrush}" />
                         <TextBox x:Name="ElementNameTextBox"
                                  Text="{Binding SelectedElementName, UpdateSourceTrigger=PropertyChanged}"
+                                 TextChanged="ElementPropertyChanged"
                                  Margin="0,4,0,6" />
                         <!-- возвращает стандартное название элемента -->
                         <Button Content="Сбросить название"
@@ -303,11 +284,11 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="X, мм" Foreground="{StaticResource MutedBrush}" />
-                                <TextBox Text="8" />
+                                <TextBox x:Name="ElementXTextBox" Text="{Binding ElementX, UpdateSourceTrigger=PropertyChanged}" TextChanged="ElementPropertyChanged" LostFocus="ElementPropertyLostFocus" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Y, мм" Foreground="{StaticResource MutedBrush}" />
-                                <TextBox Text="12" />
+                                <TextBox x:Name="ElementYTextBox" Text="{Binding ElementY, UpdateSourceTrigger=PropertyChanged}" TextChanged="ElementPropertyChanged" LostFocus="ElementPropertyLostFocus" />
                             </StackPanel>
                         </Grid>
                         <Grid Margin="0,8,0,0">
@@ -318,40 +299,50 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Ширина" Foreground="{StaticResource MutedBrush}" />
-                                <TextBox Text="45" />
+                                <TextBox x:Name="ElementWidthTextBox" Text="{Binding ElementWidth, UpdateSourceTrigger=PropertyChanged}" TextChanged="ElementPropertyChanged" LostFocus="ElementPropertyLostFocus" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Высота" Foreground="{StaticResource MutedBrush}" />
-                                <TextBox Text="8" />
+                                <TextBox x:Name="ElementHeightTextBox" Text="{Binding ElementHeight, UpdateSourceTrigger=PropertyChanged}" TextChanged="ElementPropertyChanged" LostFocus="ElementPropertyLostFocus" />
                             </StackPanel>
                         </Grid>
 
                         <Separator Margin="0,14,0,12" Background="{StaticResource LineBrush}" />
                         <TextBlock Text="ОФОРМЛЕНИЕ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8" />
                         <TextBlock Text="Шрифт" Foreground="{StaticResource MutedBrush}" />
-                        <ComboBox SelectedIndex="0">
+                        <ComboBox x:Name="FontFamilyComboBox" SelectedIndex="0" SelectionChanged="FontFamilyComboBoxChanged">
                             <ComboBoxItem Content="Segoe UI" />
                             <ComboBoxItem Content="Arial" />
                             <ComboBoxItem Content="Georgia" />
+                            <ComboBoxItem Content="Verdana" />
+                            <ComboBoxItem Content="Tahoma" />
+                            <ComboBoxItem Content="Times New Roman" />
+                            <ComboBoxItem Content="Trebuchet MS" />
+                            <ComboBoxItem Content="Courier New" />
                         </ComboBox>
                         <TextBlock Text="Размер текста" Foreground="{StaticResource MutedBrush}" />
-                        <TextBox Text="18" Margin="0,4,0,10" />
+                        <TextBox x:Name="FontSizeTextBox" Text="18" TextChanged="FontSizeTextBoxChanged" Margin="0,4,0,10" />
                         <TextBlock Text="Цвет текста" Foreground="{StaticResource MutedBrush}" />
                         <DockPanel Margin="0,4,0,10">
-                            <Border Width="26" Height="26" Background="#202923" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" DockPanel.Dock="Left" Margin="0,0,8,0" />
-                            <TextBox Text="#202923" />
+                            <Border x:Name="TextColorPreview" Width="26" Height="26" Background="#202923" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" DockPanel.Dock="Left" Margin="0,0,8,0" />
+                            <TextBox x:Name="TextColorTextBox" Text="#202923" TextChanged="TextColorTextBoxChanged" />
                         </DockPanel>
-                        <CheckBox Content="Полужирный" Margin="0,2,0,6" />
-                        <CheckBox Content="Курсив" Margin="0,0,0,6" />
+                        <CheckBox x:Name="BoldCheckBox" Content="Полужирный" Checked="TextStyleCheckBoxChanged" Unchecked="TextStyleCheckBoxChanged" Margin="0,2,0,6" />
+                        <CheckBox x:Name="ItalicCheckBox" Content="Курсив" Checked="TextStyleCheckBoxChanged" Unchecked="TextStyleCheckBoxChanged" Margin="0,0,0,6" />
 
                         <Separator Margin="0,10,0,12" Background="{StaticResource LineBrush}" />
                         <TextBlock Text="Слои" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,0,0,8" />
-                        <ListBox BorderBrush="{StaticResource LineBrush}" BorderThickness="1" MinHeight="88">
-                            <ListBoxItem Content="Имя и фамилия" IsSelected="True" />
-                            <ListBoxItem Content="Должность" />
-                            <ListBoxItem Content="Контакты" />
-                            <ListBoxItem Content="Зеленая линия" />
-                        </ListBox>
+                        <ListBox x:Name="LayersListBox"
+                                 SelectionChanged="LayerSelectionChanged"
+                                 BorderBrush="{StaticResource LineBrush}"
+                                 BorderThickness="1"
+                                 MinHeight="88" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Выше" Click="LayerUpClick" Margin="0,0,6,0" />
+                            <Button Content="Ниже" Click="LayerDownClick" Margin="0,0,6,0" />
+                            <Button Content="Удалить" Click="RemoveElementClick" />
+                        </StackPanel>
+                        <Button Content="Сохранить как шаблон" Click="SaveTemplateClick" Margin="0,10,0,0" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>

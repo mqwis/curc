@@ -7,5 +7,8 @@ public enum CardElementType
 {
     Text,
     Image,
-    Shape
+    Shape,
+    RectangleShape,
+    EllipseShape,
+    PolygonShape
 }

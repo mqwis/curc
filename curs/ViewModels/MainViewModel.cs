@@ -6,38 +6,50 @@ namespace curs;
 /// <summary>
 /// хранит данные главного окна
 /// </summary>
-public sealed class MainViewModel : INotifyPropertyChanged
+public sealed class MainViewModel : ViewModelBase
 {
     private string projectName = "Новый проект";
     private string selectedElementName = "Имя и фамилия";
-
-    public event PropertyChangedEventHandler? PropertyChanged;
+    private string elementWidth = "45";
+    private string elementHeight = "8";
+    private string elementX = "8";
+    private string elementY = "12";
 
     public string ProjectName
     {
         get => projectName;
-        set
-        {
-            projectName = value;
-            OnPropertyChanged();
-        }
+        set => SetProperty(ref projectName, value);
     }
 
     public string SelectedElementName
     {
         get => selectedElementName;
-        set
-        {
-            selectedElementName = value;
-            OnPropertyChanged();
-        }
+        set => SetProperty(ref selectedElementName, value);
+    }
+
+    public string ElementWidth
+    {
+        get => elementWidth;
+        set => SetProperty(ref elementWidth, value);
+    }
+
+    public string ElementHeight
+    {
+        get => elementHeight;
+        set => SetProperty(ref elementHeight, value);
+    }
+
+    public string ElementX
+    {
+        get => elementX;
+        set => SetProperty(ref elementX, value);
+    }
+
+    public string ElementY
+    {
+        get => elementY;
+        set => SetProperty(ref elementY, value);
     }
 
     public string CardSize => "Визитка 90 × 50 мм";
-
-    // сообщает окну об изменении свойства
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
 }

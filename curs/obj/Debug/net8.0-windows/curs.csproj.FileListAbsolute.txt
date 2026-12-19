@@ -1,7 +1,6 @@
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.exe
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.deps.json
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.runtimeconfig.json
-C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.runtimeconfig.dev.json
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.dll
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\curs.pdb
 C:\Users\zatway\Desktop\cursovoq\curs\curs\bin\Debug\net8.0-windows\Humanizer.dll

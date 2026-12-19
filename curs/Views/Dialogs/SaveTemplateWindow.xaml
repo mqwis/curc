@@ -21,16 +21,16 @@
 
         <StackPanel Grid.Row="1">
             <TextBlock Text="Название шаблона" />
-            <TextBox Text="Мой шаблон" Margin="0,4,0,12" />
+            <TextBox x:Name="TemplateNameTextBox" Text="Мой шаблон" Margin="0,4,0,12" />
             <TextBlock Text="Описание" />
-            <TextBox Text="" Height="65" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8" />
+            <TextBox x:Name="TemplateDescriptionTextBox" Text="" Height="65" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8" />
             <CheckBox Content="Сохранить расположение элементов" IsChecked="True" />
         </StackPanel>
 
         <!-- кнопки окна -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="Отмена" Click="CloseButtonClick" Margin="0,0,8,0" />
-            <Button Content="Сохранить" />
+            <Button Content="Сохранить" Click="SaveTemplateClick" />
         </StackPanel>
     </Grid>
 </Window>

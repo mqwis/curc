@@ -18,4 +18,20 @@ public partial class SaveTemplateWindow : Window
     {
         Close();
     }
+
+    // возвращает название шаблона
+    public string TemplateName => TemplateNameTextBox.Text;
+
+    // подтверждает сохранение шаблона
+    private void SaveTemplateClick(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(TemplateNameTextBox.Text))
+        {
+            MessageBox.Show("Введите название шаблона", "Шаблон", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        DialogResult = true;
+        Close();
+    }
 }
